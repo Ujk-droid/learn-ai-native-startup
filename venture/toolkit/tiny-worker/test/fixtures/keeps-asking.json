@@ -1,0 +1,4 @@
+{
+  "candidates": [{ "content": { "role": "model", "parts": [{ "functionCall": { "name": "lookupCategories", "args": { "businessId": "sunrise-bakery" } }, "thoughtSignature": "hand-made" }] }, "finishReason": "STOP" }],
+  "usageMetadata": { "promptTokenCount": 120, "candidatesTokenCount": 20 }
+}

@@ -1,0 +1,71 @@
+[
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "lookupCategories",
+                "args": {
+                  "businessId": "sunrise-bakery"
+                },
+                "id": "call_1937554879286340779"
+              },
+              "thoughtSignature": "EqQBCqEBAVjVB3tuApXYsVowAJno7kwKz0TvNdLfuwwSEbz29NgCP2ueJQU2XIOdiEo/HnocGCz3pqjGm3zIxR43gSUh6H08n+ePIdZlR6CT4MOnP0kVh2NMkTJiSafbdj+tXVx7BPROCs+KswLKYJy1kQnTDemKdoAxeg1lB0SgTzGUg4XCWwNBJOqjRs6fKzaOwVyTsSIRr8VA4VkYln6d21GCkRM="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0,
+        "finishMessage": "Model generated function call(s)."
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 115,
+      "candidatesTokenCount": 19,
+      "totalTokenCount": 134,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 115
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.5-flash-lite",
+    "responseId": "qmAya7DcJ_Tr7M8Pk6bNsA8"
+  },
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "I suggest categorizing the bank line 'METRO FLOUR SUPPLY 4,250.00 DR' as **Ingredients (flour, sugar, dairy)**. \n\n**Why:** The transaction is from \"Metro Flour Supply,\" which indicates a purchase of flour used directly for baking products at your bakery. This matches the description and purpose of the \"Ingredients (flour, sugar, dairy)\" category in your chart of accounts.",
+              "thoughtSignature": "EqQBCqEBAVjVB3vTYEcoGq7cYrcWlwkNFm10AwuLbvtn0TlZt8Wno0Vw41+Yiiql+Bm6YZzmQtRzuTmsgI6H3Cy45zq0vpad7ZUbV0KLp5UxrAXg3GIdsbzr3LIOJYEsOg1fkLiX2DzzdNFXsKQtxRSRfmdl313qHFB0thXqVnyDwI7iVgxoJgFRCAfMo+76qPpeaig+hlqL8uFjQfrf3zcInqNROUM="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 189,
+      "candidatesTokenCount": 90,
+      "totalTokenCount": 279,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 189
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.5-flash-lite",
+    "responseId": "q2Aya5eoH4faxs0PyJPd-AE"
+  }
+]
