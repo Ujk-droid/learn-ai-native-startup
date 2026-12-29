@@ -5,14 +5,14 @@
 ## What I did
 - Learned the TypeScript basics in the tiny worker: types, functions, `async`/`await`, `import`/`export`, and Vitest tests.
 - Reviewed `SPEC.md` for `match-bank-line` (drafted by Claude), checking edge cases, tolerances, and failure modes before locking tests.
-- Authored `match.test.ts` against `SPEC.md` before implementation.
+- Tests drafted by Claude from SPEC.md and committed before any code; I read them.
 
 ## Gilsdorf grades and evidence
 
 | Round | Clear | Specific | Honest | Evidence |
 | --- | ---: | ---: | ---: | --- |
-| 1 (Initial `SPEC.md`) | /5 | /5 | /5 | |
-| 2 (Post-review revision) | /5 | /5 | /5 | |
+| 1 (Initial `SPEC.md`) | /10 | /10 | /10 | |
+| 2 (Post-review revision) | /10 | /10 | /10 | |
 
 ## Practice questions
 - Practice: __ / 10

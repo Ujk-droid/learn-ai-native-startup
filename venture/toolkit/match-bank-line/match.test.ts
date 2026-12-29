@@ -59,4 +59,9 @@ describe("matchBankLine", () => {
   it("9. an empty list is no match", () => {
     expect(matchBankLine(line(), [])).toEqual({ status: "no_match" });
   });
+
+  it("10. a transaction with an empty date needs review", () => {
+    const result = matchBankLine(line(), [tx("t1", { date: "" })]);
+    expect(result).toEqual({ status: "needs_review" });
+  });
 });

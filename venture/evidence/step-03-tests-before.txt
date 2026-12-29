@@ -5,140 +5,131 @@
 
  RUN  v5.1.2 /mnt/d/projects/learn-ai-native-startup/venture/toolkit/match-bank-line
 
- ❯ match.test.ts (9 tests | 9 failed) 39ms
+ ❯ match.test.ts (9 tests | 9 failed) 62ms
    ❯ matchBankLine (9)
-     × 1. matches the exact amount, currency, date and reference when a distractor is present 17ms
-     × 2. matches 3 days away across a month end when the bank reference is blank, and rejects 4 days away 2ms
-     × 3. returns null for two possible matches instead of picking the closest date 1ms
-     × 4. uses the reference inside a bank memo, ignoring case, to break a tie 2ms
-     × 5. excludes wrong-reference and blank-reference candidates when the bank line has a reference 2ms
-     × 6. does not match a split or partial payment to the full invoice amount 1ms
-     × 7. does not match a refund (money in) to the original expense (money out) 1ms
-     × 8. does not match a foreign currency line to the same number in another currency 2ms
-     × 9. returns null when the candidate list is empty 3ms
+     × 1. exact match 35ms
+     × 2. no match 2ms
+     × 3. two candidates without a reference need review 12ms
+     × 4. a split payment needs review 2ms
+     × 5. a refund does not match an expense 2ms
+     × 6. a foreign currency line needs review 1ms
+     × 7. matches 3 days apart but not 4 1ms
+     × 8. the reference breaks a tie 1ms
+     × 9. an empty list is no match 2ms
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
 
- FAIL  match.test.ts > matchBankLine > 1. matches the exact amount, currency, date and reference when a distractor is present
+ FAIL  match.test.ts > matchBankLine > 1. exact match
 Error: not implemented
- ❯ matchBankLine match.ts:18:9
-     16|
-     17| export function matchBankLine(line: BankLine, candidates: Transaction[…
-     18|   throw new Error("not implemented");
+ ❯ matchBankLine match.ts:17:9
+     15|
+     16| export function matchBankLine(line: BankLine, transactions: Transactio…
+     17|   throw new Error("not implemented");
        |         ^
-     19| }
-     20|
- ❯ match.test.ts:24:20
+     18| }
+ ❯ match.test.ts:17:20
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
 
- FAIL  match.test.ts > matchBankLine > 2. matches 3 days away across a month end when the bank reference is blank, and rejects 4 days away
+ FAIL  match.test.ts > matchBankLine > 2. no match
 Error: not implemented
- ❯ matchBankLine match.ts:18:9
-     16|
-     17| export function matchBankLine(line: BankLine, candidates: Transaction[…
-     18|   throw new Error("not implemented");
+ ❯ matchBankLine match.ts:17:9
+     15|
+     16| export function matchBankLine(line: BankLine, transactions: Transactio…
+     17|   throw new Error("not implemented");
        |         ^
-     19| }
-     20|
- ❯ match.test.ts:36:20
+     18| }
+ ❯ match.test.ts:22:20
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
 
- FAIL  match.test.ts > matchBankLine > 3. returns null for two possible matches instead of picking the closest date
+ FAIL  match.test.ts > matchBankLine > 3. two candidates without a reference need review
 Error: not implemented
- ❯ matchBankLine match.ts:18:9
-     16|
-     17| export function matchBankLine(line: BankLine, candidates: Transaction[…
-     18|   throw new Error("not implemented");
+ ❯ matchBankLine match.ts:17:9
+     15|
+     16| export function matchBankLine(line: BankLine, transactions: Transactio…
+     17|   throw new Error("not implemented");
        |         ^
-     19| }
-     20|
- ❯ match.test.ts:48:20
+     18| }
+ ❯ match.test.ts:27:20
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
 
- FAIL  match.test.ts > matchBankLine > 4. uses the reference inside a bank memo, ignoring case, to break a tie
+ FAIL  match.test.ts > matchBankLine > 4. a split payment needs review
 Error: not implemented
- ❯ matchBankLine match.ts:18:9
-     16|
-     17| export function matchBankLine(line: BankLine, candidates: Transaction[…
-     18|   throw new Error("not implemented");
+ ❯ matchBankLine match.ts:17:9
+     15|
+     16| export function matchBankLine(line: BankLine, transactions: Transactio…
+     17|   throw new Error("not implemented");
        |         ^
-     19| }
-     20|
- ❯ match.test.ts:60:20
+     18| }
+ ❯ match.test.ts:32:20
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
 
- FAIL  match.test.ts > matchBankLine > 5. excludes wrong-reference and blank-reference candidates when the bank line has a reference
+ FAIL  match.test.ts > matchBankLine > 5. a refund does not match an expense
 Error: not implemented
- ❯ matchBankLine match.ts:18:9
-     16|
-     17| export function matchBankLine(line: BankLine, candidates: Transaction[…
-     18|   throw new Error("not implemented");
+ ❯ matchBankLine match.ts:17:9
+     15|
+     16| export function matchBankLine(line: BankLine, transactions: Transactio…
+     17|   throw new Error("not implemented");
        |         ^
-     19| }
-     20|
- ❯ match.test.ts:72:20
+     18| }
+ ❯ match.test.ts:37:20
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
 
- FAIL  match.test.ts > matchBankLine > 6. does not match a split or partial payment to the full invoice amount
+ FAIL  match.test.ts > matchBankLine > 6. a foreign currency line needs review
 Error: not implemented
- ❯ matchBankLine match.ts:18:9
-     16|
-     17| export function matchBankLine(line: BankLine, candidates: Transaction[…
-     18|   throw new Error("not implemented");
+ ❯ matchBankLine match.ts:17:9
+     15|
+     16| export function matchBankLine(line: BankLine, transactions: Transactio…
+     17|   throw new Error("not implemented");
        |         ^
-     19| }
-     20|
- ❯ match.test.ts:84:20
+     18| }
+ ❯ match.test.ts:42:20
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
 
- FAIL  match.test.ts > matchBankLine > 7. does not match a refund (money in) to the original expense (money out)
+ FAIL  match.test.ts > matchBankLine > 7. matches 3 days apart but not 4
 Error: not implemented
- ❯ matchBankLine match.ts:18:9
-     16|
-     17| export function matchBankLine(line: BankLine, candidates: Transaction[…
-     18|   throw new Error("not implemented");
+ ❯ matchBankLine match.ts:17:9
+     15|
+     16| export function matchBankLine(line: BankLine, transactions: Transactio…
+     17|   throw new Error("not implemented");
        |         ^
-     19| }
-     20|
- ❯ match.test.ts:93:20
+     18| }
+ ❯ match.test.ts:47:12
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
 
- FAIL  match.test.ts > matchBankLine > 8. does not match a foreign currency line to the same number in another currency
+ FAIL  match.test.ts > matchBankLine > 8. the reference breaks a tie
 Error: not implemented
- ❯ matchBankLine match.ts:18:9
-     16|
-     17| export function matchBankLine(line: BankLine, candidates: Transaction[…
-     18|   throw new Error("not implemented");
+ ❯ matchBankLine match.ts:17:9
+     15|
+     16| export function matchBankLine(line: BankLine, transactions: Transactio…
+     17|   throw new Error("not implemented");
        |         ^
-     19| }
-     20|
- ❯ match.test.ts:102:20
+     18| }
+ ❯ match.test.ts:55:20
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
 
- FAIL  match.test.ts > matchBankLine > 9. returns null when the candidate list is empty
+ FAIL  match.test.ts > matchBankLine > 9. an empty list is no match
 Error: not implemented
- ❯ matchBankLine match.ts:18:9
-     16|
-     17| export function matchBankLine(line: BankLine, candidates: Transaction[…
-     18|   throw new Error("not implemented");
+ ❯ matchBankLine match.ts:17:9
+     15|
+     16| export function matchBankLine(line: BankLine, transactions: Transactio…
+     17|   throw new Error("not implemented");
        |         ^
-     19| }
-     20|
- ❯ match.test.ts:111:20
+     18| }
+ ❯ match.test.ts:60:12
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
 
 
  Test Files  1 failed (1)
       Tests  9 failed (9)
-   Start at  17:23:27
-   Duration  2.65s (transform 57%, import 30%, worker 8%, tests 5%)
+   Start at  17:55:28
+   Duration  7.53s (worker 67%, transform 17%, import 15%, tests 2%)
 

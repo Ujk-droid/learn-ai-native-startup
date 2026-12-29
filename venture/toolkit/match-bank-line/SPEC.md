@@ -14,11 +14,12 @@ Drafted by Claude, reviewed by me. All data is made up.
 
 ## Matching Rules
 Normalize `reference` by trimming whitespace (`""` or whitespace-only counts as empty). Apply rules in this order:
-1. If the bank line `currency` is not `PKR`, return `needs_review`.
-2. Build candidates: transactions with the same `amount`, `direction`, and `currency`, dated at most 3 UTC calendar days apart (before or after). If both the bank line and the transaction have a non-empty `reference` and they differ, exclude that transaction.
-3. If there is exactly 1 candidate, return `matched` with its `transaction_id`.
-4. If there are multiple candidates: if the bank line has a non-empty `reference` and **exactly 1** candidate has the same `reference`, return `matched` with its `transaction_id`; otherwise return `needs_review`.
-5. If there are no candidates: if two `PKR` transactions with the same `direction`, each within 3 UTC calendar days of the bank line, sum to the bank line `amount`, return `needs_review`; otherwise return `no_match`.
+1. If the bank line date is not a valid date, or a transaction with the same amount, direction and currency has an invalid date, return `needs_review`.
+2. If the bank line `currency` is not `PKR`, return `needs_review`.
+3. Build candidates: transactions with the same `amount`, `direction`, and `currency`, dated at most 3 UTC calendar days apart (before or after). If both the bank line and the transaction have a non-empty `reference` and they differ, exclude that transaction.
+4. If there is exactly 1 candidate, return `matched` with its `transaction_id`.
+5. If there are multiple candidates: if the bank line has a non-empty `reference` and **exactly 1** candidate has the same `reference`, return `matched` with its `transaction_id`; otherwise return `needs_review`.
+6. If there are no candidates: if two `PKR` transactions with the same `direction`, each within 3 UTC calendar days of the bank line, sum to the bank line `amount`, return `needs_review`; otherwise return `no_match`.
 
 ## Cases
 1. Exact match: `DR 500 PKR`, same date, same reference -> `matched`
@@ -30,6 +31,7 @@ Normalize `reference` by trimming whitespace (`""` or whitespace-only counts as 
 7. Date boundary: 3 days apart -> `matched`; 4 days apart -> `no_match`
 8. Reference tie-break: two `DR 500 PKR` candidates (one has no reference), only one has the bank line's reference -> `matched` (that `id`)
 9. Empty list, `PKR` bank line -> `no_match`
+10. Transaction date "" -> `needs_review`
 
 ## Out of Scope
 - FX conversion or multi-currency netting
