@@ -64,4 +64,12 @@ describe("matchBankLine", () => {
     const result = matchBankLine(line(), [tx("t1", { date: "" })]);
     expect(result).toEqual({ status: "needs_review" });
   });
+
+  it("11. decimal split sums are compared in whole paisa", () => {
+    const result = matchBankLine(
+      line({ amount: 0.3 }),
+      [tx("t1", { amount: 0.1 }), tx("t2", { amount: 0.2 })],
+    );
+    expect(result).toEqual({ status: "needs_review" });
+  });
 });

@@ -13,7 +13,7 @@ Drafted by Claude, reviewed by me. All data is made up.
 - `needs_review` (a person must check)
 
 ## Matching Rules
-Normalize `reference` by trimming whitespace (`""` or whitespace-only counts as empty). Apply rules in this order:
+Normalize `reference` by trimming whitespace (`""` or whitespace-only counts as empty). Compare amounts in whole paisa (amount x 100, rounded), including split sums. Apply rules in this order:
 1. If the bank line date is not a valid date, or a transaction with the same amount, direction and currency has an invalid date, return `needs_review`.
 2. If the bank line `currency` is not `PKR`, return `needs_review`.
 3. Build candidates: transactions with the same `amount`, `direction`, and `currency`, dated at most 3 UTC calendar days apart (before or after). If both the bank line and the transaction have a non-empty `reference` and they differ, exclude that transaction.
@@ -32,6 +32,7 @@ Normalize `reference` by trimming whitespace (`""` or whitespace-only counts as 
 8. Reference tie-break: two `DR 500 PKR` candidates (one has no reference), only one has the bank line's reference -> `matched` (that `id`)
 9. Empty list, `PKR` bank line -> `no_match`
 10. Transaction date "" -> `needs_review`
+11. DR 0.30 PKR, records 0.10 and 0.20 -> `needs_review`
 
 ## Out of Scope
 - FX conversion or multi-currency netting
